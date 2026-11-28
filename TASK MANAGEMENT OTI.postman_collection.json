@@ -1,0 +1,554 @@
+{
+  "info": {
+    "_postman_id": "1038284d-266d-4eef-8a8e-7e6887f9c94e",
+    "name": "TASK MANAGEMENT OTI",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60472053",
+    "_collection_link": "https://go.postman.co/collection/60472053-1038284d-266d-4eef-8a8e-7e6887f9c94e?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "REGISTER",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"username\": \"tester2848\",\r\n  \"password\": \"coba12345\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://oti-penugasan-backend.vercel.app/register",
+              "protocol": "https",
+              "host": [
+                "oti-penugasan-backend",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "REGISTER SEC ACC",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"username\": \"tester2848\",\r\n  \"password\": \"coba12345\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://oti-penugasan-backend.vercel.app/register",
+              "protocol": "https",
+              "host": [
+                "oti-penugasan-backend",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "LOGIN",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"username\": \"tester2848\",\r\n  \"password\": \"coba12345\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://oti-penugasan-backend.vercel.app/login",
+              "protocol": "https",
+              "host": [
+                "oti-penugasan-backend",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "LOGIN SEC ACC",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"username\": \"tester2848\",\r\n  \"password\": \"coba12345\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://oti-penugasan-backend.vercel.app/login",
+              "protocol": "https",
+              "host": [
+                "oti-penugasan-backend",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Task Management",
+      "item": [
+        {
+          "name": "ALL TASKS",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_14md}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://oti-penugasan-backend.vercel.app/tasks",
+              "protocol": "https",
+              "host": [
+                "oti-penugasan-backend",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "tasks"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CREATE TASK",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_14md}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"matKul\": \"Kalkulus\",\r\n  \"sisaHari\": 2\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://oti-penugasan-backend.vercel.app/tasks",
+              "protocol": "https",
+              "host": [
+                "oti-penugasan-backend",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "tasks"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CREATE TASK Copy",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_14md}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"matKul\": \"Kalkulus\",\r\n  \"sisaHari\": 2\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://oti-penugasan-backend.vercel.app/tasks",
+              "protocol": "https",
+              "host": [
+                "oti-penugasan-backend",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "tasks"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TASK DETAIL",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_14md}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://oti-penugasan-backend.vercel.app/tasks/2",
+              "protocol": "https",
+              "host": [
+                "oti-penugasan-backend",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "tasks",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "UPDATE TASK",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_14md}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"matKul\": \"Matematika Diskrit\",\r\n  \"sisaHari\": 7\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://oti-penugasan-backend.vercel.app/tasks/2",
+              "protocol": "https",
+              "host": [
+                "oti-penugasan-backend",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "tasks",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE TASK",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_14md}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "https://oti-penugasan-backend.vercel.app/tasks/2",
+              "protocol": "https",
+              "host": [
+                "oti-penugasan-backend",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "tasks",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "SECURITY TESTING",
+      "item": [
+        {
+          "name": "TASK WITHOUT TOKEN",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://oti-penugasan-backend.vercel.app/tasks",
+              "protocol": "https",
+              "host": [
+                "oti-penugasan-backend",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "tasks"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TASK WITHOUT TOKEN",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"matKul\": \"Pemrograman\",\r\n  \"sisaHari\": 3\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://oti-penugasan-backend.vercel.app/tasks",
+              "protocol": "https",
+              "host": [
+                "oti-penugasan-backend",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "tasks"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "NEGATIVE DAYS",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_0obx}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"matKul\": \"Matematika Diskrit\",\r\n  \"sisaHari\": -5\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://oti-penugasan-backend.vercel.app/tasks",
+              "protocol": "https",
+              "host": [
+                "oti-penugasan-backend",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "tasks"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "EMPTY NAME",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_0obx}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"matKul\": \"\",\r\n  \"sisaHari\": 3\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://oti-penugasan-backend.vercel.app/tasks",
+              "protocol": "https",
+              "host": [
+                "oti-penugasan-backend",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "tasks"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "OTHER USER'S TASK",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_017e}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://oti-penugasan-backend.vercel.app/tasks/3",
+              "protocol": "https",
+              "host": [
+                "oti-penugasan-backend",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "tasks",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "json_web_token_14md",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0obx",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_017e",
+      "secret": true
+    }
+  ]
+}
