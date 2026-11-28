@@ -1,57 +1,67 @@
 
 # Task Management API
 
-RESTful API untuk mengelola tugas kuliah berdasarkan sisa hari menuju deadline dan tingkat prioritas.
+RESTful API untuk membantu mahasiswa mengelola tugas kuliah berdasarkan sisa hari menuju tenggat waktu (deadline) dan tingkat prioritas tugas.
 
-## Features
-- User registration and login
-- JWT authentication
-- Add, view, update, and delete tasks
-- Automatic task priority classification
-- Task ownership and user data isolation
-- Input validation
-- Password hashing
-- SQLite database
+## Fitur
 
-## Technologies
+- Registrasi dan login pengguna
+- Autentikasi menggunakan JWT
+- Menambahkan, melihat, memperbarui, dan menghapus tugas
+- Pengelompokan prioritas tugas secara otomatis
+- Kepemilikan tugas berdasarkan pengguna
+- Validasi input
+- Pengamanan password menggunakan hashing
+- Pemisahan data tugas setiap pengguna
+
+## Teknologi yang Digunakan
+
 - Python
 - Flask
 - Flask-SQLAlchemy
-- SQLite
+- PostgreSQL (Neon)
 - Flask-JWT-Extended
 - Werkzeug Security
 
-## Task Priority
-| Remaining Days | Priority |
+## Tingkat Prioritas Tugas
+
+Prioritas tugas ditentukan secara otomatis berdasarkan sisa hari menuju deadline.
+
+| Sisa Hari | Prioritas |
 |---|---|
-| 0–1 days | URGENT |
-| 2–3 days | HIGH |
-| 4–6 days | MEDIUM |
-| More than 6 days | LOW |
+| 0–1 hari | URGENT |
+| 2–3 hari | HIGH |
+| 4–6 hari | MEDIUM |
+| Lebih dari 6 hari | LOW |
 
-## API Endpoints
-| Method | Endpoint | Description | Authentication |
+## Daftar Endpoint API
+
+| Method | Endpoint | Deskripsi | Autentikasi |
 |---|---|---|---|
-| POST | /register | Register a new user | No |
-| POST | /login | Login and obtain JWT | No |
-| POST | /tasks | Add a task | Yes |
-| GET | /tasks | View all user's tasks | Yes |
-| GET | /tasks/<task_id> | View task details | Yes |
-| PUT | /tasks/<task_id> | Update a task | Yes |
-| DELETE | /tasks/<task_id> | Delete a task | Yes |
+| POST | /register | Mendaftarkan pengguna baru | Tidak |
+| POST | /login | Login dan mendapatkan JWT | Tidak |
+| POST | /tasks | Menambahkan tugas | Ya |
+| GET | /tasks | Melihat seluruh tugas milik pengguna | Ya |
+| GET | /tasks/<task_id> | Melihat detail tugas | Ya |
+| PUT | /tasks/<task_id> | Memperbarui tugas | Ya |
+| DELETE | /tasks/<task_id> | Menghapus tugas | Ya |
 
-## Authentication
-Protected endpoints require a JWT access token.
+## Autentikasi
 
-Include the token in the request header:
+Endpoint yang memerlukan autentikasi harus menggunakan JWT Access Token.
+
+Token dikirim melalui header request dengan format:
 
 Authorization: Bearer <your_access_token>
 
-## Database Structure
+Token diperoleh setelah pengguna berhasil melakukan login.
+
+## Struktur Database
+
 ### User
 - id
 - username
-- password (hashed)
+- password (dalam bentuk hash)
 
 ### Task
 - id
@@ -60,42 +70,58 @@ Authorization: Bearer <your_access_token>
 - prioritas
 - user_id
 
-Each task belongs to one user.
+Setiap tugas terhubung dengan satu pengguna melalui user_id. Dengan demikian, setiap pengguna hanya dapat mengakses tugas miliknya sendiri.
 
-## Security
-- JWT authentication
-- Password hashing
-- User-specific task access
-- Input validation
-- Unauthorized access protection
-- SQLAlchemy ORM for database operations
+## Keamanan
 
-## Testing
-The API has been tested using Flask's test client.
+Beberapa mekanisme keamanan yang diterapkan:
 
-Tests include:
-- Registration and login
-- Task creation, retrieval, update, and deletion
-- Access without authentication
-- Invalid input validation
-- User data isolation
+- Autentikasi menggunakan JWT
+- Password disimpan dalam bentuk hash
+- Pembatasan akses tugas berdasarkan kepemilikan pengguna
+- Validasi input untuk mencegah data yang tidak sesuai
+- Perlindungan terhadap akses tanpa autentikasi
+- SQLAlchemy ORM untuk operasi database
 
-## Installation
-Install dependencies:
+## Pengujian API
 
-pip install flask flask-sqlalchemy flask-jwt-extended
+Pengujian API dilakukan menggunakan Postman untuk memastikan seluruh endpoint berjalan sesuai fungsinya.
 
-Run the application:
+Pengujian meliputi:
 
-python app.py
+- Registrasi dan login pengguna
+- Menambahkan, melihat, memperbarui, dan menghapus tugas
+- Mengakses endpoint tanpa autentikasi
+- Validasi input yang tidak sesuai
+- Pengujian pemisahan data antar pengguna
 
-The database is created automatically when the application starts.
+## Cara Menjalankan Project
 
-## Postman API Documentation
+1. Clone repository:
 
-Postman Collection berisi seluruh request untuk menguji API,
-termasuk authentication, task management, dan security testing.
+   git clone <URL_REPOSITORY>
 
-Import collection melalui file berikut:
+2. Masuk ke direktori project:
+
+   cd OTI-PenugasanBackend
+
+3. Install seluruh dependencies:
+
+   pip install -r requirements.txt
+
+4. Jalankan aplikasi:
+
+   python app.py
+
+Database akan dibuat secara otomatis ketika aplikasi dijalankan.
+
+Untuk deployment, aplikasi menggunakan PostgreSQL melalui Neon dan konfigurasi environment variables.
+
+## Dokumentasi Pengujian Postman
+
+Postman Collection berisi kumpulan request untuk menguji seluruh endpoint API, termasuk autentikasi, pengelolaan tugas, dan pengujian keamanan.
+
+Collection dapat diunduh melalui file berikut:
 
 [Download Postman Collection](./postman_collection.json)
+postman_collection.json)
