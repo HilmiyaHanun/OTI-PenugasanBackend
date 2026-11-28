@@ -90,3 +90,12 @@ Run the application:
 python app.py
 
 The database is created automatically when the application starts.
+
+## Postman API Documentation
+
+Postman Collection berisi seluruh request untuk menguji API,
+termasuk authentication, task management, dan security testing.
+
+Import collection melalui file berikut:
+
+[Download Postman Collection](./postman_collection.json)
