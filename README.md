@@ -97,15 +97,17 @@ Pengujian meliputi:
 
 ## Cara Menjalankan Project
 
-1. Clone repository:
+Berikut langkah-langkah untuk mencoba menjalankan API ini:
+
+1. Clone repository ini ke komputer:
 
    git clone <URL_REPOSITORY>
 
-2. Masuk ke direktori project:
+2. Masuk ke folder project:
 
    cd OTI-PenugasanBackend
 
-3. Install seluruh dependencies:
+3. Install library yang dibutuhkan:
 
    pip install -r requirements.txt
 
@@ -113,9 +115,9 @@ Pengujian meliputi:
 
    python app.py
 
-Database akan dibuat secara otomatis ketika aplikasi dijalankan.
+Setelah aplikasi berjalan, API sudah bisa dicoba melalui Postman.
 
-Untuk deployment, aplikasi menggunakan PostgreSQL melalui Neon dan konfigurasi environment variables.
+Database akan dibuat secara otomatis saat aplikasi pertama kali dijalankan.
 
 ## Dokumentasi Pengujian Postman
 
